@@ -1,5 +1,6 @@
 package dev.yuvi.tbot;
 
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -118,11 +119,13 @@ public final class TBotConfigScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != GLFW.GLFW_MOUSE_BUTTON_1) return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x(), mouseY = click.y();
+        int button = click.button();
+        if (button != GLFW.GLFW_MOUSE_BUTTON_1) return super.mouseClicked(click, doubled);
         int panelL = Math.max(12, width / 2 - 190), panelR = Math.min(width - 12, width / 2 + 190);
         if (mouseY >= height - 36 && mouseX > panelR - 100) { close(); return true; }
-        if (mouseY < contentTop || mouseY >= contentBottom || mouseX < panelL + 12 || mouseX > panelR - 12) return super.mouseClicked(mouseX, mouseY, button);
+        if (mouseY < contentTop || mouseY >= contentBottom || mouseX < panelL + 12 || mouseX > panelR - 12) return super.mouseClicked(click, doubled);
         int index = (int)((mouseY - contentTop + scroll) / ROW_H);
         String[] toggles = {"enabled","workInScreen","whileUse","onLeftClick","allItems",null,null,"checkShield","onlyCritSword","onlyCritAxe","swingHand","whileAscending","clickSimulation","strayBypass","allEntities","useShield",null,"samePlayer"};
         if (index >= 0 && index < toggles.length && toggles[index] != null) { flip(toggles[index]); return true; }
@@ -131,7 +134,7 @@ public final class TBotConfigScreen extends Screen {
             updateSliderFromMouse(index, mouseX, panelL + 12, panelR - panelL - 24);
             return true;
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     private void updateSliderFromMouse(int index, double mouseX, int x, int w) {
@@ -153,20 +156,21 @@ public final class TBotConfigScreen extends Screen {
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
-        if (button == GLFW.GLFW_MOUSE_BUTTON_1 && draggingSlider >= 0) {
+    public boolean mouseDragged(Click click, double deltaX, double deltaY) {
+        double mouseX = click.x();
+        if (click.button() == GLFW.GLFW_MOUSE_BUTTON_1 && draggingSlider >= 0) {
             int panelL = Math.max(12, width / 2 - 190);
             int panelR = Math.min(width - 12, width / 2 + 190);
             updateSliderFromMouse(draggingSlider, mouseX, panelL + 12, panelR - panelL - 24);
             return true;
         }
-        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+        return super.mouseDragged(click, deltaX, deltaY);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (button == GLFW.GLFW_MOUSE_BUTTON_1) draggingSlider = -1;
-        return super.mouseReleased(mouseX, mouseY, button);
+    public boolean mouseReleased(Click click) {
+        if (click.button() == GLFW.GLFW_MOUSE_BUTTON_1) draggingSlider = -1;
+        return super.mouseReleased(click);
     }
 
     @Override
