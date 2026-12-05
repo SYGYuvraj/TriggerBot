@@ -1,0 +1,1 @@
+ded04bb9671c1db0011f7369e5b7a867817efe2216f53a34e1780f4fcc1e3220  /mnt/data/TBot-1.21.11/src/main/resources/reference/cT.class

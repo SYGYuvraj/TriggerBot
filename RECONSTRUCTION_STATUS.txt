@@ -1,0 +1,9 @@
+Status: 1.21.11 standalone source port prepared; NOT build-verified.
+
+Confirmed: original TriggerBot class identity; decoded setting labels/descriptions; attack helper attacks target and conditionally swings main hand; original timer uses nanoTime milliseconds; Click Simulation helper runs asynchronous mouse press/sleep/release with 29 ms interval; Same Player description refers to recently attacked player.
+
+Implemented: Fabric client entrypoint, G/H controls, JSON config, settings screen, target attack flow, delay controls, shield-facing check approximation, crit checks, Same Player target tracking mixin.
+
+Not implemented exactly: Click Simulation native mouse bridge; Stray Bypass named entity behavior; original asynchronous Use Shield input; exact saved toggle defaults; exact GUI/keybind; all edge cases for All Entities and item classification.
+
+Build not run: Gradle is absent and network/DNS access is unavailable in this environment. No JAR is included.

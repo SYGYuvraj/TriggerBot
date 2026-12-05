@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "tbot",
+  "version": "${version}",
+  "name": "TBot",
+  "description": "Standalone TriggerBot module reconstructed from the supplied Osmium client bytecode and GUI reference.",
+  "authors": [
+    "Yuvi"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.yuvi.tbot.TBotClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "tbot.mixins.json"
+  ]
+}

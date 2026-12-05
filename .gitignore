@@ -1,0 +1,7 @@
+build/
+.gradle/
+run/
+*.class
+.idea/
+*.iml
+!src/main/resources/reference/cT.class
