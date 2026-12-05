@@ -1,9 +1,14 @@
-Status: 1.21.11 standalone source port prepared; NOT build-verified.
+TBot 1.21.11 — source project status
 
-Confirmed: original TriggerBot class identity; decoded setting labels/descriptions; attack helper attacks target and conditionally swings main hand; original timer uses nanoTime milliseconds; Click Simulation helper runs asynchronous mouse press/sleep/release with 29 ms interval; Same Player description refers to recently attacked player.
+This revision replaces the previous vanilla ButtonWidget screen with a custom-rendered dark settings panel and removes the previous over-restrictive crit predicate.
 
-Implemented: Fabric client entrypoint, G/H controls, JSON config, settings screen, target attack flow, delay controls, shield-facing check approximation, crit checks, Same Player target tracking mixin.
+Crit behavior now follows the observable structure of the original TriggerBot: sword and axe crit toggles gate on fallDistance > 0; While Ascending is handled separately. This avoids the unsupported extra cooldown, sprint, water, climbing, and velocity checks from the earlier port.
 
-Not implemented exactly: Click Simulation native mouse bridge; Stray Bypass named entity behavior; original asynchronous Use Shield input; exact saved toggle defaults; exact GUI/keybind; all edge cases for All Entities and item classification.
+Still not an exact clone:
+- Native Click Simulation / mouse bridge is not fully ported.
+- Stray Bypass entity predicate is not fully ported.
+- Use Shield remains an approximation of the original native mouse helper path.
+- The complete original project context and other module interactions are unavailable.
+- This workspace has Java 21 but no Gradle executable or resolved Gradle cache, so compilation and in-game verification could not be performed here.
 
-Build not run: Gradle is absent and network/DNS access is unavailable in this environment. No JAR is included.
+Do not treat this source archive as a compiled/tested JAR.

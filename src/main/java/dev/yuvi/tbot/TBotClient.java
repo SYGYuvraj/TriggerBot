@@ -113,14 +113,11 @@ public final class TBotClient implements ClientModInitializer {
     }
 
     private static boolean canCrit(MinecraftClient client, LivingEntity target) {
-        return client.player != null
-                && client.player.getAttackCooldownProgress(0.0f) > 0.9f
-                && client.player.fallDistance > 0.5f
-                && !client.player.isOnGround()
-                && !client.player.isClimbing()
-                && !client.player.isTouchingWater()
-                && !client.player.hasStatusEffect(StatusEffects.LEVITATION)
-                && target != null;
+        // The original TriggerBot does not use the stricter generic cooldown /
+        // sprint / water predicate from the previous port. Its sword and axe
+        // branches gate on the player's fallDistance; the separate
+        // "While Ascending" option handles upward movement.
+        return client.player != null && target != null && client.player.fallDistance > 0.0f;
     }
 
     private static boolean isFacingPlayer(PlayerEntity target, PlayerEntity local) {
