@@ -14,7 +14,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.ShieldItem;
-import net.minecraft.item.SwordItem;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.EntityHitResult;
@@ -67,7 +67,7 @@ public final class TBotClient implements ClientModInitializer {
 
         ItemStack main = client.player.getMainHandStack();
         Item item = main.getItem();
-        boolean sword = item instanceof SwordItem;
+        boolean sword = main.isIn(ItemTags.SWORDS);
         boolean axe = item instanceof AxeItem;
         if (!cfg.allItems && !sword && !axe) return;
 
